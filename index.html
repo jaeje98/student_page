@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Attendance</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; padding: 0; }
+    header { background: #c8102e; color: #fff; padding: 15px; font-size: 20px; text-align: center; font-weight: bold; }
+    .container { max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; }
+    button { margin-top: 15px; padding: 10px; background: #c8102e; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    button:hover { background: #a50e25; }
+  </style>
+</head>
+<body>
+<header>Student Attendance Check-in</header>
+<div class="container">
+  <h2>Enter Session Code</h2>
+  <input type="text" id="sessionCode" placeholder="Session code" required>
+  <h2>Enter Your Info</h2>
+  <label for="name">Full Name</label>
+  <input type="text" id="name" placeholder="John Doe" required>
+  <label for="id">Student ID</label>
+  <input type="text" id="id" placeholder="1234567" required>
+  <label for="email">Email</label>
+  <input type="email" id="email" placeholder="example@uh.edu">
+  <button id="checkInBtn">Check In</button>
+</div>
+
+<script>
+document.getElementById("checkInBtn").addEventListener("click", () => {
+  const sessionCode = document.getElementById("sessionCode").value.trim();
+  const currentSession = localStorage.getItem("currentSession");
+  if (!currentSession || sessionCode !== currentSession) {
+    alert("Invalid session code.");
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  const id = document.getElementById("id").value.trim();
+  const email = document.getElementById("email").value.trim();
+  if (!name || !id) {
+    alert("Please fill out all required fields.");
+    return;
+  }
+
+  const time = new Date().toLocaleString();
+  const attendance = JSON.parse(localStorage.getItem("attendance")) || [];
+  attendance.push({ session: sessionCode, name, id, email, time });
+  localStorage.setItem("attendance", JSON.stringify(attendance));
+  alert("Check-in successful!");
+  document.getElementById("name").value = "";
+  document.getElementById("id").value = "";
+  document.getElementById("email").value = "";
+});
+</script>
+</body>
+</html>
